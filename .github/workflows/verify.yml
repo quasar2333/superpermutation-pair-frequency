@@ -1,0 +1,23 @@
+name: Verify the proof
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+      - run: lake exe cache get PairFrequency.lean
+      - run: lake env lean "$PWD/PairFrequency.lean"
+      - run: python3 check_pair_minimum.py
