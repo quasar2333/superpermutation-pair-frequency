@@ -30,6 +30,15 @@ Contracting those blocks gives a $k$-letter superpermutation. The reverse
 construction attains the bound. The construction uses the recursive lift and
 swaps of the marked letters by rotation class. [Johnston, Section 3](https://arxiv.org/abs/1303.4150)
 
+Johnston's Lemma 5 also gives all 25 seven-letter witness profiles at
+length 5,913. The classical word has 24 independently swappable blocks.
+Counting the two marked letters gives 30 and 35 occurrences per block,
+respectively, and switching a block changes their counts by five in
+opposite directions. The universal frequency lower bound and the forced
+structure at equality are what yield the exact classification and
+shortest-length formula for arbitrary words.
+[Johnston, Lemma 5](https://arxiv.org/abs/1303.4150)
+
 A written proof in Chinese accompanies the formalization. [中文证明](proof.zh.md)
 
 ## Reproduce the checks
@@ -70,6 +79,12 @@ python3 check_pair_minimum.py --word 12
 The second command prints the case with 780 copies of each specified letter.
 The included 153-character five-letter fixture comes from the recursive
 construction implemented in the same script. [Lean source](PairFrequency.lean)
+
+## AI assistance
+
+OpenAI language models, accessed through ChatGPT and Codex, contributed
+to problem exploration, proof development, Lean formalization, and the
+scientific write-up.
 
 ## License
 
